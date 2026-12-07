@@ -1,0 +1,4 @@
+# Changes to these folders need my review: they hold the workflows,
+# templates and agent settings that guard the repository.
+/.github/ @rob1445
+/.claude/ @rob1445
