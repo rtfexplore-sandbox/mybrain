@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# One-time setup for a fresh clone or Codespace:
+# turn on the repo's git hooks and install the Python packages.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+git config --local core.hooksPath .githooks
+echo "setup: git hooks turned on (core.hooksPath = .githooks)"
+
+uv sync
+echo "setup: Python packages installed"

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "charliermarsh.ruff",
+    "ms-python.python",
+    "github.vscode-pull-request-github",
+    "anthropic.claude-code"
+  ]
+}
