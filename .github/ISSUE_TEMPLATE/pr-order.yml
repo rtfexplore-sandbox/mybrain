@@ -1,7 +1,7 @@
 name: PR Order
 description: Everything a coding agent needs to build exactly one pull request.
 title: "PR Order: "
-labels: ["sf:type:pr-order"]
+labels: ["sf:type:pr-order", "sf:pr-order:status:draft"]
 body:
   - type: markdown
     attributes:
