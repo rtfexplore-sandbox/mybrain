@@ -1,0 +1,63 @@
+# Architecture: current state
+
+How MyBrain is built, as it stands today. It covers only what `docs/requirements.md` asks for: `myb capture add --text`.
+
+This is the Current State document. Why each choice was made will go in the Architecture Decision Record.
+
+## Language and tools
+
+- Python 3.13, managed with uv.
+- ruff for lint and formatting, pytest for tests.
+
+## Packages
+
+The program uses the Python standard library only. It needs no package.
+
+| Package | Used for | Kind |
+|---|---|---|
+| pytest | running the tests | development only, already in `pyproject.toml` |
+| ruff | lint and formatting | development only, already in `pyproject.toml` |
+
+A coding agent must not add any other package. A new package is added to this table first, by a change to this document.
+
+The front matter is written as plain text, so no YAML package is needed.
+
+## Layout
+
+```
+src/mybrain/
+  __init__.py    version number (already there)
+  __main__.py    lets `python -m mybrain` run the command
+  cli.py         the myb command: reads the arguments, prints, sets the exit code
+  capture.py     makes one capture: checks the text, picks the file name, writes the file
+tests/
+  test_capture.py   unit tests for capture.py
+  test_cli.py       command tests and end-to-end tests
+```
+
+- `cli.py` uses `argparse` with a sub-command for each noun (`capture`) and verb (`add`), so later commands fit the same pattern.
+- `capture.py` knows nothing about the command line. It takes the text, the capture folder and the current time, and returns the path of the file it wrote, or raises an error that `cli.py` turns into a message and exit code 1.
+- The current time is passed in rather than read inside `capture.py`, so tests can use a fixed time.
+- The file is created with exclusive mode (`open(path, "x")`), so an existing file is never overwritten, even if two captures race for the same name.
+
+## The command
+
+`pyproject.toml` declares the command, so installing MyBrain puts `myb` on the path:
+
+```toml
+[project.scripts]
+myb = "mybrain.cli:main"
+```
+
+## Settings
+
+The only setting is the capture folder, read from the environment variable `MYB_CAPTURE_DIR`, with the default `~/mybrain/captures`. There is no settings file yet.
+
+## Times
+
+The capture time is the computer's local time, with its offset from UTC, to the second. A GitHub Codespace runs on UTC unless it is set otherwise, so captures made there show `+00:00`.
+
+## Security
+
+- No network, no shell commands, and no reading of files other than the capture folder.
+- The text is written as data and never run or interpreted.

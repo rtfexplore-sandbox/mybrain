@@ -1,0 +1,112 @@
+# Requirements: current state
+
+What MyBrain must do, as it stands today. Each requirement is a scenario with a concrete example, so anyone can check it from outside by running the command and looking at the result.
+
+This is the Current State document. Why each requirement is what it is will go in the Requirements Decision Record.
+
+## What MyBrain is
+
+MyBrain is a personal knowledge base on the command line. The command is `myb`. Commands are grouped as noun then verb, such as `myb capture add`.
+
+## Scope of this version
+
+Only one command: `myb capture add --text "..."`. It saves a short piece of text as a markdown capture file.
+
+Out of scope for now: `--file`, `--url`, the clipboard, a database, and any command other than `capture add` and help.
+
+## Words used here
+
+- **Capture**: one piece of text the user saves, stored as one markdown file.
+- **Capture folder**: the folder where capture files are written.
+- **Front matter**: the block between two `---` lines at the top of a markdown file that holds the file's properties.
+
+## The capture folder
+
+The capture folder is the folder named in the environment variable `MYB_CAPTURE_DIR`. If that variable is not set or is empty, it is `~/mybrain/captures` (the folder `mybrain/captures` inside the user's home folder).
+
+## Scenarios
+
+In every example, the capture folder is `/tmp/captures`, it exists and is empty, and the local time is 7 December 2026, 3:42:10 PM, at UTC minus 8 hours.
+
+### CAP-1: Capture text
+
+```
+myb capture add --text "Call the dentist about the cleaning"
+```
+
+- Writes a new file `/tmp/captures/2026-12-07-154210.md` with exactly this content (a blank line follows the front matter, and the file ends with one newline):
+
+  ```
+  ---
+  captured: 2026-12-07T15:42:10-08:00
+  ---
+
+  Call the dentist about the cleaning
+  ```
+
+- Prints the full path of the new file, `/tmp/captures/2026-12-07-154210.md`, on one line.
+- Exits with code 0.
+
+### CAP-2: The text is kept exactly as typed
+
+```
+myb capture add --text "Café idea: line 1
+line 2"
+```
+
+- The text below the front matter is exactly what was given, including accents and line breaks, saved as UTF-8. Nothing is trimmed or reformatted.
+
+### CAP-3: Two captures in the same second
+
+The folder already has `2026-12-07-154210.md`, and a second capture is made at the same second.
+
+- The new file is `2026-12-07-154210-2.md` (then `-3`, and so on).
+- An existing file is never changed or overwritten.
+
+### CAP-4: Empty text is refused
+
+```
+myb capture add --text ""
+myb capture add --text "   "
+```
+
+- Text that is empty or only spaces, tabs or line breaks is refused.
+- Prints `error: the text is empty, nothing was captured` to standard error.
+- Writes no file. Exits with code 1.
+
+### CAP-5: The capture folder does not exist
+
+`MYB_CAPTURE_DIR` is `/tmp/no-such-folder`, which does not exist.
+
+- Prints `error: the capture folder does not exist: /tmp/no-such-folder` to standard error.
+- Does not create the folder. Writes no file. Exits with code 1.
+
+### CAP-6: The capture file cannot be written
+
+The capture folder exists, but MyBrain is not allowed to write to it.
+
+- Prints `error: could not write the capture in /tmp/captures: ` followed by the reason the system gives, to standard error.
+- Writes no file. Exits with code 1.
+
+### CAP-7: Help
+
+```
+myb --help
+myb capture add --help
+```
+
+- `myb --help` prints usage that names the `capture` command, and exits with code 0.
+- `myb capture add --help` prints usage that names the `--text` option, and exits with code 0.
+
+### CAP-8: The command is used wrongly
+
+```
+myb capture add
+```
+
+- Leaving out `--text`, or giving an unknown command or option, prints a short usage message to standard error and exits with code 2.
+
+## Security
+
+- `myb capture add` reads nothing but its arguments and `MYB_CAPTURE_DIR`, writes only inside the capture folder, and uses no network.
+- The repository holds made-up example text only, never a real capture.
