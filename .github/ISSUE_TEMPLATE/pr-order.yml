@@ -27,7 +27,7 @@ body:
     id: input-documents
     attributes:
       label: Input documents
-      description: The sections of the documents in docs/ that this PR Order relies on.
+      description: The sections of the documents in input-docs/ that this PR Order relies on.
     validations:
       required: true
   - type: textarea

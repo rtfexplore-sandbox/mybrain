@@ -1,5 +1,5 @@
 name: Input Document change
-description: An Input Document in docs/ is wrong or missing something and needs to change.
+description: An Input Document in input-docs/ is wrong or missing something and needs to change.
 title: "Input Document change: "
 labels: ["sf:type:input-doc-change"]
 body:
@@ -12,7 +12,7 @@ body:
     attributes:
       label: Input Document
       description: Which document, and which section.
-      placeholder: docs/requirements.md, section "Capture"
+      placeholder: input-docs/requirements.md, scenario CAP-4
     validations:
       required: true
   - type: textarea
