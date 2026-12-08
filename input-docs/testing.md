@@ -24,7 +24,7 @@ The end-to-end tests can't fix the clock, so they check the file name and the `c
 
 ## Rules for test data and test runs
 
-- Made-up text only, such as "Call the dentist about the cleaning". Never a real capture.
+- Made-up text only, never a real capture. Every example text is a definition of a term or concept from category theory, such as "Functor: a map between categories that preserves composition" or "Morphism: an arrow from one object to another". Use non-ASCII symbols such as `η`, `∘` or `⇒` where a test needs them.
 - Every test that writes a capture sets `MYB_CAPTURE_DIR` to a folder under `tmp_path`, so no test ever touches a real capture folder or the home folder.
 - Tests need no network.
 - CAP-6 (cannot write) is tested at the unit level by making the write fail with a `PermissionError`, because a folder's permissions are not enforced when tests run as the root user.
