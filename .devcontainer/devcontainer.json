@@ -14,6 +14,11 @@
   // Open VS Code only after scripts/setup has made .venv, so the Python
   // extension never starts without its interpreter.
   "waitFor": "postCreateCommand",
+  // uv's cache and the project sit on different disks in a Codespace, so uv
+  // can't hardlink; copying is the same result without a warning each run.
+  "containerEnv": {
+    "UV_LINK_MODE": "copy"
+  },
   "customizations": {
     "vscode": {
       "settings": {
