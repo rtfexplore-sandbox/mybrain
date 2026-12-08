@@ -24,4 +24,4 @@ uv run pytest
 
 ## How this repository is built
 
-The Input Documents in `input-docs/` say what to build. Each piece of work is a PR Order (a GitHub issue) that produces one pull request. Agents follow the rules in [CLAUDE.md](CLAUDE.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+The Input Documents in `input-docs/` say what to build. Each piece of work is a PR Order (a GitHub issue) that produces one pull request. Agents follow the rules in [CLAUDE.md](CLAUDE.md). To build a PR Order with Claude Code, run `/build-pr <issue number>` inside `claude`; the skill is in `.claude/skills/build-pr/`. To report a security problem, see [SECURITY.md](SECURITY.md).
