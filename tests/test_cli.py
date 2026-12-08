@@ -3,6 +3,7 @@
 import re
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -131,6 +132,106 @@ def test_cap_8_wrong_use_prints_usage_and_exits_2(capture_folder, capsys, args):
     assert list(capture_folder.iterdir()) == []
 
 
+@pytest.mark.parametrize(
+    "text", ["", "   ", "\t\n"], ids=["empty", "spaces", "tab-newline"]
+)
+def test_cap_4_empty_text_prints_error_and_exits_1(capture_folder, capsys, text):
+    exit_code = main(["capture", "add", "--text", text])
+
+    out, err = capsys.readouterr()
+    assert exit_code == 1
+    assert out == ""
+    assert err == "error: the text is empty, nothing was captured\n"
+    assert list(capture_folder.iterdir()) == []
+
+
+def test_cap_5_missing_folder_prints_error_and_exits_1(tmp_path, monkeypatch, capsys):
+    folder = tmp_path / "no-such-folder"
+    monkeypatch.setenv("MYB_CAPTURE_DIR", str(folder))
+
+    exit_code = main(["capture", "add", "--text", FUNCTOR])
+
+    out, err = capsys.readouterr()
+    assert exit_code == 1
+    assert out == ""
+    assert err == f"error: the capture folder does not exist: {folder}\n"
+    assert not folder.exists()
+
+
+def test_cap_6_write_refused_prints_error_and_exits_1(
+    capture_folder, monkeypatch, capsys
+):
+    def refuse(path, *args, **kwargs):
+        raise PermissionError(13, "Permission denied", str(path))
+
+    monkeypatch.setattr("mybrain.capture.open", refuse, raising=False)
+
+    exit_code = main(["capture", "add", "--text", FUNCTOR])
+
+    out, err = capsys.readouterr()
+    assert exit_code == 1
+    assert out == ""
+    assert err == (
+        f"error: could not write the capture in {capture_folder}: Permission denied\n"
+    )
+    assert list(capture_folder.iterdir()) == []
+
+
+def test_cap_3_same_second_capture_prints_numbered_path(
+    capture_folder, monkeypatch, capsys
+):
+    fixed = datetime(2026, 12, 7, 15, 42, 10, tzinfo=timezone(timedelta(hours=-8)))
+    monkeypatch.setattr("mybrain.cli.now", lambda: fixed)
+    (capture_folder / "2026-12-07-154210.md").write_text("existing\n", encoding="utf-8")
+
+    assert main(["capture", "add", "--text", FUNCTOR]) == 0
+
+    out, _ = capsys.readouterr()
+    assert out == f"{capture_folder / '2026-12-07-154210-2.md'}\n"
+    assert (capture_folder / "2026-12-07-154210.md").read_text(encoding="utf-8") == (
+        "existing\n"
+    )
+
+
+def test_relative_capture_folder_is_taken_from_where_myb_runs(
+    tmp_path, monkeypatch, capsys
+):
+    (tmp_path / "notes").mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("MYB_CAPTURE_DIR", "notes")
+
+    assert main(["capture", "add", "--text", FUNCTOR]) == 0
+
+    out, _ = capsys.readouterr()
+    path = Path(out.strip())
+    assert path.is_absolute()
+    assert path.parent == tmp_path / "notes"
+    only_file(tmp_path / "notes")
+
+
+def test_relative_missing_folder_error_names_full_path(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("MYB_CAPTURE_DIR", "notes")
+
+    assert main(["capture", "add", "--text", FUNCTOR]) == 1
+
+    _, err = capsys.readouterr()
+    assert err == f"error: the capture folder does not exist: {tmp_path / 'notes'}\n"
+
+
+def test_tilde_in_capture_folder_means_home(tmp_path, monkeypatch, capsys):
+    home = tmp_path / "home"
+    (home / "notes").mkdir(parents=True)
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("MYB_CAPTURE_DIR", "~/notes")
+
+    assert main(["capture", "add", "--text", FUNCTOR]) == 0
+
+    out, _ = capsys.readouterr()
+    assert Path(out.strip()).parent == home / "notes"
+    only_file(home / "notes")
+
+
 # End-to-end tests
 
 
@@ -164,3 +265,14 @@ def test_cap_1_python_m_mybrain_writes_capture_file(capture_folder):
     assert result.returncode == 0, result.stderr
     assert result.stdout == f"{path}\n"
     assert path.read_text(encoding="utf-8").endswith(f"---\n\n{FUNCTOR}\n")
+
+
+def test_cap_4_installed_myb_refuses_empty_text(capture_folder):
+    myb = Path(sys.executable).parent / "myb"
+
+    result = run([str(myb), "capture", "add", "--text", "   "], capture_folder)
+
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr == "error: the text is empty, nothing was captured\n"
+    assert list(capture_folder.iterdir()) == []
