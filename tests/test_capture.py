@@ -60,3 +60,32 @@ def test_cap_2_keeps_windows_line_breaks(tmp_path):
 
     expected_end = "\n\nComposition g ∘ f\r\nis associative\n".encode()
     assert path.read_bytes().endswith(expected_end)
+
+
+def test_cap_3_same_second_gets_numbered_name(tmp_path):
+    first = tmp_path / "2026-12-07-154210.md"
+    first.write_bytes(b"existing capture\n")
+
+    path = add_capture(
+        "Morphism: an arrow from one object to another", tmp_path, CAPTURE_TIME
+    )
+
+    assert path == tmp_path / "2026-12-07-154210-2.md"
+    assert path.read_text(encoding="utf-8").endswith(
+        "\n\nMorphism: an arrow from one object to another\n"
+    )
+    assert first.read_bytes() == b"existing capture\n"
+
+
+def test_cap_3_third_capture_in_same_second_gets_3(tmp_path):
+    add_capture("Object: a thing a category is made of", tmp_path, CAPTURE_TIME)
+    add_capture("Morphism: an arrow from one object to another", tmp_path, CAPTURE_TIME)
+
+    path = add_capture("Identity: the morphism id_X on X", tmp_path, CAPTURE_TIME)
+
+    assert path == tmp_path / "2026-12-07-154210-3.md"
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "2026-12-07-154210-2.md",
+        "2026-12-07-154210-3.md",
+        "2026-12-07-154210.md",
+    ]
