@@ -11,8 +11,14 @@
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
   "postCreateCommand": "bash .devcontainer/install-tools.sh && scripts/setup",
+  // Open VS Code only after scripts/setup has made .venv, so the Python
+  // extension never starts without its interpreter.
+  "waitFor": "postCreateCommand",
   "customizations": {
     "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+      },
       "extensions": [
         "github.vscode-pull-request-github",
         "ms-python.python",
