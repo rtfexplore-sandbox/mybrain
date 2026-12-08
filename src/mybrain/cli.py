@@ -2,10 +2,11 @@
 
 import argparse
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
-from mybrain.capture import add_capture
+from mybrain.capture import CaptureError, add_capture
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -25,16 +26,27 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def capture_folder() -> Path:
-    """MYB_CAPTURE_DIR, or ~/mybrain/captures when it is not set or is empty."""
-    folder = os.environ.get("MYB_CAPTURE_DIR")
-    if folder:
-        return Path(folder)
-    return Path.home() / "mybrain" / "captures"
+    """MYB_CAPTURE_DIR, or ~/mybrain/captures when it is not set or is empty.
+
+    A leading ~ means the home folder, and a relative folder is taken from the
+    folder myb is run in, so the path is always a full path.
+    """
+    folder = os.environ.get("MYB_CAPTURE_DIR") or "~/mybrain/captures"
+    return Path(folder).expanduser().absolute()
+
+
+def now() -> datetime:
+    """The local time, with its offset from UTC."""
+    return datetime.now().astimezone()
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.noun == "capture" and args.verb == "add":
-        path = add_capture(args.text, capture_folder(), datetime.now().astimezone())
+        try:
+            path = add_capture(args.text, capture_folder(), now())
+        except CaptureError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
         print(path)
     return 0
