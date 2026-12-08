@@ -9,3 +9,5 @@ The documents that tell the factory what to build. Each comes in two files: a Cu
 | [testing.md](testing.md) | [testing-decisions.md](testing-decisions.md) | How it is tested |
 
 When the two files differ, the Current State document wins.
+
+[glossary.md](glossary.md) defines MyBrain's own terms. A PR that brings in a new term adds it there.

@@ -16,9 +16,7 @@ Out of scope for now: `--file`, `--url`, the clipboard, a database, and any comm
 
 ## Words used here
 
-- **Capture**: one piece of text the user saves, stored as one markdown file.
-- **Capture folder**: the folder where capture files are written.
-- **Front matter**: the block between two `---` lines at the top of a markdown file that holds the file's properties.
+The terms (capture, capture file, capture folder, front matter) are defined in [glossary.md](glossary.md).
 
 ## The capture folder
 
