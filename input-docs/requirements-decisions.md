@@ -30,3 +30,10 @@ Decided by Rob. The first build (PR 13, PR Order #11) found three places where t
 - **Text that ends with a line break.** The text is kept exactly, and one newline is always added after it, so text that already ends with a line break gives a file that ends with two. Written into CAP-2. Why: the user's text is never changed (CAP-2) and every file ends with a newline (CAP-1). Adding the newline only when the text lacks one was the alternative.
 - **Relative capture folder.** `myb` always prints the file's full path, even when `MYB_CAPTURE_DIR` is relative. Why: CAP-1 promises the full path, and a full path can be pasted anywhere. Refusing a relative folder was the alternative.
 - **`~` in `MYB_CAPTURE_DIR`.** A leading `~` means the user's home folder. Why: the default is written `~/mybrain/captures`, and a `~` typed inside quotes reaches `myb` unexpanded. Leaving it as a folder literally named `~` was the alternative.
+
+## 2026-12-08: Error messages for capture folders and failed writes
+
+Decided by Rob. The hands-off build of PR Order #12 (PR 16) made these choices where the requirements left the detail open; they are now written in so later commands follow them.
+
+- **The system's reason in CAP-6.** The message ends with the operating system's short reason, such as `Permission denied`, not Python's longer `[Errno 13] Permission denied: '...'` text. Why: plain words for the user, and the folder is already named earlier in the message. Python's full text was the alternative.
+- **Full folder path in error messages.** CAP-5 and CAP-6 name the capture folder by its full path, even when `MYB_CAPTURE_DIR` is relative or starts with `~`. Why: it matches the rule that `myb` always prints full paths. Showing the folder as typed was the alternative.

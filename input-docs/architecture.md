@@ -44,6 +44,7 @@ tests/
 - `capture.py` knows nothing about the command line. It takes the text, the capture folder and the current time, and returns the path of the file it wrote, or raises an error that `cli.py` turns into a message and exit code 1.
 - The current time is passed in rather than read inside `capture.py`, so tests can use a fixed time.
 - The file is created with exclusive mode (`open(path, "x")`), so an existing file is never overwritten, even if two captures race for the same name.
+- If the file was created but writing it then fails (for example, the disk is full), the partly written file is deleted before the error is raised, so a failed capture leaves no file.
 
 ## The command
 
