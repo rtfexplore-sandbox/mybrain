@@ -22,6 +22,9 @@ The terms (capture, capture file, capture folder, front matter) are defined in [
 
 The capture folder is the folder named in the environment variable `MYB_CAPTURE_DIR`. If that variable is not set or is empty, it is `~/mybrain/captures` (the folder `mybrain/captures` inside the user's home folder).
 
+- A `~` at the start of `MYB_CAPTURE_DIR` means the user's home folder, as in the default. Example: `MYB_CAPTURE_DIR` is `~/notes` (the `~` was kept, as happens when it is typed inside quotes) and the home folder is `/home/vscode`, so the capture folder is `/home/vscode/notes`.
+- A relative `MYB_CAPTURE_DIR` is taken from the folder `myb` is run in, and `myb` still prints the file's full path. Example: `MYB_CAPTURE_DIR` is `notes` and `myb` is run in `/tmp`, so the capture folder is `/tmp/notes` and `myb` prints `/tmp/notes/2026-12-07-154210.md`, not `notes/2026-12-07-154210.md`.
+
 ## Scenarios
 
 In every example, the capture folder is `/tmp/captures`, it exists and is empty, and the local time is 7 December 2026, 3:42:10 PM, at UTC minus 8 hours.
@@ -53,6 +56,7 @@ one morphism η_X for each object X"
 ```
 
 - The text below the front matter is exactly what was given, including symbols such as `η` and `⇒` and line breaks, saved as UTF-8. Nothing is trimmed or reformatted.
+- `myb` then adds one newline after the text, even when the text already ends with a line break. So text that ends with a line break gives a file that ends with two.
 
 ### CAP-3: Two captures in the same second
 
