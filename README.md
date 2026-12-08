@@ -4,7 +4,9 @@ MyBrain: a second-brain command-line tool, built by the software factory.
 
 ## Set up
 
-You need [uv](https://docs.astral.sh/uv/) and [Gitleaks](https://github.com/gitleaks/gitleaks). Then run:
+The easiest way to work on this repository is a GitHub Codespace: on the repository's page, choose **Code → Codespaces → Create codespace on main**. The recipe in `.devcontainer/` installs everything below and runs `scripts/setup` for you. Inside the Codespace, run `claude` once and sign in; nothing is stored in the repository.
+
+To set up somewhere else, you need [uv](https://docs.astral.sh/uv/) and [Gitleaks](https://github.com/gitleaks/gitleaks). Then run:
 
 ```
 scripts/setup

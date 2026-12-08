@@ -1,0 +1,24 @@
+// The Codespace recipe: what GitHub installs in a Codespace for this repository.
+// Python 3.13 comes with the image. The features add Node (Claude Code needs it),
+// the GitHub CLI and Claude Code. install-tools.sh adds uv and Gitleaks, then
+// scripts/setup turns on the git hooks and installs the Python packages.
+{
+  "name": "mybrain",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/install-tools.sh && scripts/setup",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-pull-request-github",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}
