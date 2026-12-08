@@ -1,8 +1,10 @@
 # PR checks: run on every pull request, whoever opened it.
-# Four jobs, each a separate check on the PR:
+# Five jobs, each a separate check on the PR:
 #   tests              pytest
 #   lint               ruff check and ruff format --check
 #   secret-scan        Gitleaks over the whole git history
+#   approved-packages  fails if pyproject.toml names a package not in the
+#                      Packages table of input-docs/architecture.md
 #   dependency-review  fails if the PR adds a package with a known vulnerability
 # Each action is pinned to a full commit id (with its version in a comment),
 # so a moved tag can't change what runs. Dependabot keeps the pins up to date.
@@ -59,6 +61,16 @@ jobs:
           tar --extract --gzip --file "$tarball" gitleaks
       - name: Scan for secrets
         run: ./gitleaks git --redact --verbose --config .gitleaks.toml
+
+  approved-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # Standard library only, so nothing is installed first.
+      - run: uv run --no-project python scripts/check_packages.py
 
   dependency-review:
     runs-on: ubuntu-latest

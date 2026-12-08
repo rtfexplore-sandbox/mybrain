@@ -13,3 +13,12 @@ Decided by Rob.
 - **Exclusive file creation.** Files are opened with `open(path, "x")`. Why: an existing file can never be overwritten.
 - **Setting from an environment variable.** No settings file yet. Why: the smallest setting that works.
 - **Separate decision records.** Each Input Document has a Current State document and a separate decision record file (decided 2026-12-02; Rob confirmed separate files 2026-12-07). Why: the decision records will grow fast, and keeping them apart stops an agent from mistaking an old decision for the current state.
+
+## 2026-12-07: Approved-packages check
+
+Decided by Rob.
+
+- **The Packages table is the approved list.** It stays inside `architecture.md` rather than in a separate file, with a note not to change its shape because a script reads it. Why: keep things in a small number of places.
+- **A PR check enforces it.** `scripts/check_packages.py` runs on every PR and fails if `pyproject.toml` names a package that is not in the table. Why: the rule "a coding agent must not add a package" becomes a machine check instead of a rule that can be forgotten.
+- **Direct packages only.** The packages that the approved ones pull in are not listed; GitHub's dependency review check covers them. Why: listing every package pulled in would make the table long and change with each update.
+- **`uv_build` added to the table.** It was already in `pyproject.toml` as the build backend, so the list now matches what is declared.
