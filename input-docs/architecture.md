@@ -13,12 +13,17 @@ This is the Current State document. Why each choice was made: [architecture-deci
 
 The program uses the Python standard library only. It needs no package.
 
+The table below is the approved-packages list: every package named in `pyproject.toml` must be in it.
+
+**Do not change this table's shape: it's read by a script** (`scripts/check_packages.py`). Keep it the only table under this heading, keep its columns, and put one package name in the first column of each row.
+
 | Package | Used for | Kind |
 |---|---|---|
 | pytest | running the tests | development only, already in `pyproject.toml` |
 | ruff | lint and formatting | development only, already in `pyproject.toml` |
+| uv_build | building the package (the build backend) | build only, already in `pyproject.toml` |
 
-A coding agent must not add any other package. A new package is added to this table first, by a change to this document.
+A coding agent must not add any other package. A new package is added to this table first, by a change to this document. The approved-packages PR check fails any PR whose `pyproject.toml` names a package that is not in this table. It checks only the packages named directly; the packages they pull in are left to GitHub's dependency review check.
 
 The front matter is written as plain text, so no YAML package is needed.
 
