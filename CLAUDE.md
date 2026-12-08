@@ -4,7 +4,7 @@ MyBrain is a command-line tool, `myb`, for capturing notes into a personal knowl
 
 ## Before you start
 
-- Read the input documents in `docs/` (the Requirements, Architecture and Testing Current State documents). They are the source of truth. If they don't answer a question you need answered, stop and ask; don't guess.
+- Read the input documents in `input-docs/` (the Requirements, Architecture and Testing Current State documents). They are the source of truth. If they don't answer a question you need answered, stop and ask; don't guess.
 - Work from one PR Order: a GitHub issue labelled `sf:type:pr-order`. One PR Order produces exactly one pull request.
 
 ## How to work

@@ -1,6 +1,6 @@
 # Testing: current state
 
-How MyBrain is tested, as it stands today. It covers `myb capture add --text`, as described in `docs/requirements.md`.
+How MyBrain is tested, as it stands today. It covers `myb capture add --text`, as described in `input-docs/requirements.md`.
 
 This is the Current State document. Why each choice was made: [testing-decisions.md](testing-decisions.md).
 
@@ -10,7 +10,7 @@ Every piece of behaviour gets a failing test before the code that makes it pass.
 
 ## Every scenario has a test
 
-Each scenario in `docs/requirements.md` (CAP-1 to CAP-8) has at least one test whose name starts with the scenario's ID in lowercase, such as `test_cap_1_writes_capture_file`. Anyone can then find the tests for a scenario by searching for its ID.
+Each scenario in `input-docs/requirements.md` (CAP-1 to CAP-8) has at least one test whose name starts with the scenario's ID in lowercase, such as `test_cap_1_writes_capture_file`. Anyone can then find the tests for a scenario by searching for its ID.
 
 ## Three levels
 

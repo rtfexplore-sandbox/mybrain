@@ -1,6 +1,6 @@
 # Architecture: current state
 
-How MyBrain is built, as it stands today. It covers only what `docs/requirements.md` asks for: `myb capture add --text`.
+How MyBrain is built, as it stands today. It covers only what `input-docs/requirements.md` asks for: `myb capture add --text`.
 
 This is the Current State document. Why each choice was made: [architecture-decisions.md](architecture-decisions.md).
 
