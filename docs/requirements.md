@@ -2,7 +2,7 @@
 
 What MyBrain must do, as it stands today. Each requirement is a scenario with a concrete example, so anyone can check it from outside by running the command and looking at the result.
 
-This is the Current State document. Why each requirement is what it is will go in the Requirements Decision Record.
+This is the Current State document. Why each requirement is what it is: [requirements-decisions.md](requirements-decisions.md).
 
 ## What MyBrain is
 

@@ -2,7 +2,7 @@
 
 How MyBrain is tested, as it stands today. It covers `myb capture add --text`, as described in `docs/requirements.md`.
 
-This is the Current State document. Why each choice was made will go in the Testing Decision Record.
+This is the Current State document. Why each choice was made: [testing-decisions.md](testing-decisions.md).
 
 ## Test first
 
