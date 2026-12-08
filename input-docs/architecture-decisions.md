@@ -22,3 +22,9 @@ Decided by Rob.
 - **A PR check enforces it.** `scripts/check_packages.py` runs on every PR and fails if `pyproject.toml` names a package that is not in the table. Why: the rule "a coding agent must not add a package" becomes a machine check instead of a rule that can be forgotten.
 - **Direct packages only.** The packages that the approved ones pull in are not listed; GitHub's dependency review check covers them. Why: listing every package pulled in would make the table long and change with each update.
 - **`uv_build` added to the table.** It was already in `pyproject.toml` as the build backend, so the list now matches what is declared.
+
+## 2026-12-08: A failed write leaves no file
+
+Decided by Rob. The hands-off build of PR Order #12 (PR 16) made this choice; it is now written in so later commands that write files follow it.
+
+- **Partly written files are deleted.** If a capture file was created but writing it then failed (for example, a full disk), the file is deleted before the error is raised. Why: CAP-6 says a failed capture writes no file. Leaving the partial file was the alternative.

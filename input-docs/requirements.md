@@ -24,6 +24,7 @@ The capture folder is the folder named in the environment variable `MYB_CAPTURE_
 
 - A `~` at the start of `MYB_CAPTURE_DIR` means the user's home folder, as in the default. Example: `MYB_CAPTURE_DIR` is `~/notes` (the `~` was kept, as happens when it is typed inside quotes) and the home folder is `/home/vscode`, so the capture folder is `/home/vscode/notes`.
 - A relative `MYB_CAPTURE_DIR` is taken from the folder `myb` is run in, and `myb` still prints the file's full path. Example: `MYB_CAPTURE_DIR` is `notes` and `myb` is run in `/tmp`, so the capture folder is `/tmp/notes` and `myb` prints `/tmp/notes/2026-12-07-154210.md`, not `notes/2026-12-07-154210.md`.
+- Error messages name the capture folder by its full path too. Example: `MYB_CAPTURE_DIR` is `notes`, `myb` is run in `/tmp`, and `/tmp/notes` does not exist, so `myb` prints `error: the capture folder does not exist: /tmp/notes`.
 
 ## Scenarios
 
@@ -87,7 +88,7 @@ myb capture add --text "   "
 
 The capture folder exists, but MyBrain is not allowed to write to it.
 
-- Prints `error: could not write the capture in /tmp/captures: ` followed by the reason the system gives, to standard error.
+- Prints `error: could not write the capture in /tmp/captures: ` followed by the system's short reason, to standard error. Example: `error: could not write the capture in /tmp/captures: Permission denied`. The short reason is the operating system's message alone, not Python's longer `[Errno 13] Permission denied: '...'` text.
 - Writes no file. Exits with code 1.
 
 ### CAP-7: Help
