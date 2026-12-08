@@ -12,3 +12,9 @@ Decided by Rob.
 - **Temporary folders only.** Every test sets `MYB_CAPTURE_DIR` to a folder under `tmp_path`. Why: no test touches a real capture or the home folder.
 - **Made-up data only.** Never a real capture, because the repository is public.
 - **Write failure simulated.** CAP-6 makes the write raise `PermissionError`. Why: folder permissions are not enforced for the root user, so a read-only folder isn't a reliable test.
+
+## 2026-12-08: Category Theory example text
+
+Decided by Rob.
+
+- **Test data comes from category theory.** Every example text in tests is a definition of a term or concept from category theory. Why: the same source as the scenario examples, and it is plainly made up, so no real capture can be mistaken for test data.

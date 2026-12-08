@@ -16,3 +16,9 @@ Decided by Rob.
 - **Missing capture folder.** An error; the folder is not created. Why: a typo in the setting shouldn't quietly create a new folder.
 - **Output.** Success prints the new file's full path. Errors print a plain message to standard error and exit with code 1. Wrong usage (a missing `--text`, an unknown command or option) prints the usage and what is wrong, and exits with code 2.
 - **Security.** A short section in this document rather than a separate one (recommendation, not yet a project-wide decision).
+
+## 2026-12-08: Category Theory example text
+
+Decided by Rob.
+
+- **Example text.** The scenario examples use definitions of terms and concepts from category theory, such as "Functor: a map between categories that preserves composition", instead of everyday notes. CAP-1 and CAP-2 were changed to match; their behaviour is unchanged. CAP-2 now shows symbols (`η`, `⇒`) and a line break instead of an accent. Why: one consistent, clearly made-up source of examples.

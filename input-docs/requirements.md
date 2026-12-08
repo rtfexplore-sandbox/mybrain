@@ -29,7 +29,7 @@ In every example, the capture folder is `/tmp/captures`, it exists and is empty,
 ### CAP-1: Capture text
 
 ```
-myb capture add --text "Call the dentist about the cleaning"
+myb capture add --text "Functor: a map between categories that preserves composition"
 ```
 
 - Writes a new file `/tmp/captures/2026-12-07-154210.md` with exactly this content (a blank line follows the front matter, and the file ends with one newline):
@@ -39,7 +39,7 @@ myb capture add --text "Call the dentist about the cleaning"
   captured: 2026-12-07T15:42:10-08:00
   ---
 
-  Call the dentist about the cleaning
+  Functor: a map between categories that preserves composition
   ```
 
 - Prints the full path of the new file, `/tmp/captures/2026-12-07-154210.md`, on one line.
@@ -48,11 +48,11 @@ myb capture add --text "Call the dentist about the cleaning"
 ### CAP-2: The text is kept exactly as typed
 
 ```
-myb capture add --text "Café idea: line 1
-line 2"
+myb capture add --text "Natural transformation η: F ⇒ G
+one morphism η_X for each object X"
 ```
 
-- The text below the front matter is exactly what was given, including accents and line breaks, saved as UTF-8. Nothing is trimmed or reformatted.
+- The text below the front matter is exactly what was given, including symbols such as `η` and `⇒` and line breaks, saved as UTF-8. Nothing is trimmed or reformatted.
 
 ### CAP-3: Two captures in the same second
 
@@ -107,4 +107,4 @@ myb capture add
 ## Security
 
 - `myb capture add` reads nothing but its arguments and `MYB_CAPTURE_DIR`, writes only inside the capture folder, and uses no network.
-- The repository holds made-up example text only, never a real capture.
+- The repository holds made-up example text only, never a real capture. Example text is a definition of a term or concept from category theory (see `testing.md`).
