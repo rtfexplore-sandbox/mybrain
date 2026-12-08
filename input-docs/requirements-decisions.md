@@ -22,3 +22,11 @@ Decided by Rob.
 Decided by Rob.
 
 - **Example text.** The scenario examples use definitions of terms and concepts from category theory, such as "Functor: a map between categories that preserves composition", instead of everyday notes. CAP-1 and CAP-2 were changed to match; their behaviour is unchanged. CAP-2 now shows symbols (`η`, `⇒`) and a line break instead of an accent. Why: one consistent, clearly made-up source of examples.
+
+## 2026-12-08: Line breaks at the end, `~` and relative capture folders
+
+Decided by Rob. The first build (PR 13, PR Order #11) found three places where the requirements were silent or pulled two ways.
+
+- **Text that ends with a line break.** The text is kept exactly, and one newline is always added after it, so text that already ends with a line break gives a file that ends with two. Written into CAP-2. Why: the user's text is never changed (CAP-2) and every file ends with a newline (CAP-1). Adding the newline only when the text lacks one was the alternative.
+- **Relative capture folder.** `myb` always prints the file's full path, even when `MYB_CAPTURE_DIR` is relative. Why: CAP-1 promises the full path, and a full path can be pasted anywhere. Refusing a relative folder was the alternative.
+- **`~` in `MYB_CAPTURE_DIR`.** A leading `~` means the user's home folder. Why: the default is written `~/mybrain/captures`, and a `~` typed inside quotes reaches `myb` unexpanded. Leaving it as a folder literally named `~` was the alternative.

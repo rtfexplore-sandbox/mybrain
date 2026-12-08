@@ -22,7 +22,7 @@ The PR Order to build is issue **#$ARGUMENTS**. If no number was given, ask for 
 
 ## 1. Read the PR Order
 
-Run `gh issue view $ARGUMENTS --comments`. Check that:
+Run `gh issue view $ARGUMENTS --json number,title,state,labels,body,comments`. (Don't use `--comments`: it prints only the comments, so it prints nothing for an issue that has none.) Check that:
 
 - It has the label `sf:type:pr-order`. If not, stop: say it is not a PR Order.
 - It is open, and its status label is `sf:pr-order:status:ready`. If it is still `draft`, or anything else, say so and ask the person whether to go on.
