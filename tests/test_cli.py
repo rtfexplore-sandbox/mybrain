@@ -100,6 +100,16 @@ def test_cap_7_capture_add_help_names_text_option(capsys):
     assert "--text" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("args", [["--help"], ["capture", "add", "--help"]])
+def test_cap_7_help_prints_usage_to_stdout_and_nothing_to_stderr(args, capsys):
+    with pytest.raises(SystemExit):
+        main(args)
+
+    out, err = capsys.readouterr()
+    assert out.startswith("usage:")
+    assert err == ""
+
+
 @pytest.mark.parametrize(
     "args",
     [
