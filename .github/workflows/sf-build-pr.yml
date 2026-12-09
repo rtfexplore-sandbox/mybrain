@@ -5,10 +5,9 @@
 #   check  a plain script (scripts/check_pr_order.py) checks the issue is open,
 #          is a PR Order, still has the ready label, and every issue it is
 #          "blocked by" is closed. If not, it comments on the issue saying why.
-#   build  STAND-IN until step C4: it only says which PR Order it would build.
-#          C4 replaces it with a call to build-pr.yml in software-factory,
-#          passing the secrets by name (SF_APP_ID, SF_APP_PRIVATE_KEY,
-#          CLAUDE_CODE_OAUTH_TOKEN), never `secrets: inherit`.
+#   build  calls build-pr.yml in software-factory (at @main while part C is
+#          being built), passing the secrets by name (SF_APP_ID,
+#          SF_APP_PRIVATE_KEY, CLAUDE_CODE_OAUTH_TOKEN), never `secrets: inherit`.
 #
 # Only people with Triage access or more can add labels, so only they can
 # start a build. Workflows always run from main, so a branch can't change this.
@@ -68,12 +67,13 @@ jobs:
 
   build:
     needs: check
-    runs-on: ubuntu-latest
+    # The factory's build run. It runs here, in mybrain, and gets only the
+    # three secrets named below.
+    uses: rtfexplore-sandbox/software-factory/.github/workflows/build-pr.yml@main
     permissions: {}
-    steps:
-      - name: Stand-in for the build (replaced in step C4)
-        env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: |
-          echo "Would now build PR Order #$ISSUE_NUMBER by calling build-pr.yml in software-factory (step C4)." \
-            | tee --append "$GITHUB_STEP_SUMMARY"
+    with:
+      issue-number: ${{ github.event.issue.number }}
+    secrets:
+      SF_APP_ID: ${{ secrets.SF_APP_ID }}
+      SF_APP_PRIVATE_KEY: ${{ secrets.SF_APP_PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
