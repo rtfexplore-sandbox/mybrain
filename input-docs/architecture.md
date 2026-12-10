@@ -31,7 +31,7 @@ The front matter is written as plain text, so no YAML package is needed.
 
 ```
 src/mybrain/
-  __init__.py    version number (already there)
+  __init__.py    version number, which `myb --version` prints
   __main__.py    lets `python -m mybrain` run the command
   cli.py         the myb command: reads the arguments, prints, sets the exit code
   capture.py     makes one capture: checks the text, picks the file name, writes the file
@@ -43,6 +43,7 @@ tests/
 - `cli.py` uses `argparse` with a sub-command for each noun (`capture`) and verb (`add`), so later commands fit the same pattern.
 - `capture.py` knows nothing about the command line. It takes the text, the capture folder and the current time, and returns the path of the file it wrote, or raises an error that `cli.py` turns into a message and exit code 1.
 - The current time is passed in rather than read inside `capture.py`, so tests can use a fixed time.
+- `myb --version` prints `mybrain.__version__`, using `argparse`'s built-in version action. The same number is also written in `pyproject.toml`, and a test checks the two are the same, so they can't drift apart.
 - The file is created with exclusive mode (`open(path, "x")`), so an existing file is never overwritten, even if two captures race for the same name.
 - If the file was created but writing it then fails (for example, the disk is full), the partly written file is deleted before the error is raised, so a failed capture leaves no file.
 
