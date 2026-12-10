@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from mybrain import cli
 from mybrain.cli import main
 
 FUNCTOR = "Functor: a map between categories that preserves composition"
@@ -87,6 +88,10 @@ def test_capture_folder_comes_from_myb_capture_dir(capture_folder, capsys):
 
     out, _ = capsys.readouterr()
     assert Path(out.strip()).parent == capture_folder
+
+
+def test_default_capture_dir_constant_names_the_default_folder():
+    assert cli.DEFAULT_CAPTURE_DIR == "~/mybrain/captures"
 
 
 @pytest.mark.parametrize("value", [None, ""])
