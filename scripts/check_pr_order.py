@@ -16,6 +16,8 @@ import os
 import subprocess
 import sys
 
+# Each problem starts with a reason code, in the same style as the codes the
+# factory's build run uses (software-factory scripts/build_result.py).
 TYPE_LABEL = "sf:type:pr-order"
 READY_LABEL = "sf:pr-order:status:ready"
 
@@ -25,15 +27,18 @@ def problems(issue: dict, blockers: list[dict]) -> list[str]:
     found = []
     labels = {label["name"] for label in issue["labels"]}
     if issue["state"] != "open":
-        found.append("It is closed.")
+        found.append("`issue_closed`: It is closed.")
     if TYPE_LABEL not in labels:
-        found.append(f"It is not a PR Order: it has no `{TYPE_LABEL}` label.")
+        found.append(
+            f"`not_pr_order`: It is not a PR Order: it has no `{TYPE_LABEL}` label."
+        )
     if READY_LABEL not in labels:
-        found.append(f"It doesn't have the `{READY_LABEL}` label.")
+        found.append(f"`not_ready`: It doesn't have the `{READY_LABEL}` label.")
     for blocker in blockers:
         if blocker["state"] != "closed":
             found.append(
-                f"It is blocked by #{blocker['number']} ({blocker['title']}), "
+                f"`blocked_by_issue`: It is blocked by #{blocker['number']} "
+                f"({blocker['title']}), "
                 "which is still open."
             )
     return found
