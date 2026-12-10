@@ -9,6 +9,8 @@ from pathlib import Path
 import mybrain
 from mybrain.capture import CaptureError, add_capture
 
+DEFAULT_CAPTURE_DIR = "~/mybrain/captures"
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -35,7 +37,7 @@ def capture_folder() -> Path:
     A leading ~ means the home folder, and a relative folder is taken from the
     folder myb is run in, so the path is always a full path.
     """
-    folder = os.environ.get("MYB_CAPTURE_DIR") or "~/mybrain/captures"
+    folder = os.environ.get("MYB_CAPTURE_DIR") or DEFAULT_CAPTURE_DIR
     return Path(folder).expanduser().absolute()
 
 
