@@ -9,15 +9,18 @@ from pathlib import Path
 import mybrain
 from mybrain.capture import CaptureError, add_capture
 
+PROGRAM_NAME = "myb"
 DEFAULT_CAPTURE_DIR = "~/mybrain/captures"
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="myb", description="MyBrain: a personal knowledge base."
+        prog=PROGRAM_NAME, description="MyBrain: a personal knowledge base."
     )
     parser.add_argument(
-        "--version", action="version", version=f"myb {mybrain.__version__}"
+        "--version",
+        action="version",
+        version=f"{PROGRAM_NAME} {mybrain.__version__}",
     )
     nouns = parser.add_subparsers(dest="noun", metavar="command", required=True)
 
