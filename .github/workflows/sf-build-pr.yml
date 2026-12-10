@@ -2,12 +2,11 @@
 #
 # Runs when a label is added to an issue. It goes on only for the ready label
 # (sf:pr-order:status:ready); any other label ends the run at once, skipped.
-#   check  a plain script (scripts/check_pr_order.py) checks the issue is open,
-#          is a PR Order, still has the ready label, and every issue it is
-#          "blocked by" is closed. If not, it comments on the issue saying why.
-#   build  calls build-pr.yml in software-factory (at @main while part C is
-#          being built), passing the secrets by name (SF_APP_CLIENT_ID,
-#          SF_APP_PRIVATE_KEY, CLAUDE_CODE_OAUTH_TOKEN), never `secrets: inherit`.
+# It then calls build-pr.yml in software-factory (at @main while the factory
+# is being built), passing the secrets by name (SF_APP_CLIENT_ID,
+# SF_APP_PRIVATE_KEY, CLAUDE_CODE_OAUTH_TOKEN), never `secrets: inherit`.
+# The factory's first job checks the issue is open, is a PR Order, still has
+# the ready label and isn't blocked, and says on the issue if it can't start.
 #
 # Only people with Triage access or more can add labels, so only they can
 # start a build. Workflows always run from main, so a branch can't change this.
@@ -36,46 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
-    if: github.event.label.name == 'sf:pr-order:status:ready'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read # to check out the script
-      issues: write # to read the issue and its blockers, and comment on it
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Check the PR Order can be built
-        id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: |
-          status=0
-          uv run --no-project python scripts/check_pr_order.py "$ISSUE_NUMBER" \
-            > "$RUNNER_TEMP/check.md" || status=$?
-          cat "$RUNNER_TEMP/check.md" | tee --append "$GITHUB_STEP_SUMMARY"
-          exit "$status"
-      - name: Say on the issue why the build didn't start
-        if: failure() && steps.check.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          body="$RUNNER_TEMP/comment.md"
-          if [ -s "$RUNNER_TEMP/check.md" ]; then
-            cat "$RUNNER_TEMP/check.md" > "$body"
-          else
-            echo "The build for #$ISSUE_NUMBER did not start: the check itself broke." > "$body"
-          fi
-          printf '\n[Run log](%s)\n' "$RUN_URL" >> "$body"
-          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$body"
-
   build:
-    needs: check
+    if: github.event.label.name == 'sf:pr-order:status:ready'
     # The factory's build run. It runs here, in mybrain, and gets only the
     # three secrets named below.
     uses: rtfexplore-sandbox/software-factory/.github/workflows/build-pr.yml@main
