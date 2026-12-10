@@ -14,6 +14,15 @@
 
 name: SF build PR
 
+# The title each run gets in the Actions list, issue number first: "#31: build"
+# for the ready label (a go-button press), otherwise "#31: label <name> added",
+# which ends at once, skipped. The factory's App adds status labels during a
+# build, so those rows are expected and harmless.
+run-name: >-
+  ${{ github.event.label.name == 'sf:pr-order:status:ready'
+  && format('#{0}: build', github.event.issue.number)
+  || format('#{0}: label {1} added', github.event.issue.number, github.event.label.name) }}
+
 on:
   issues:
     types: [labeled]
