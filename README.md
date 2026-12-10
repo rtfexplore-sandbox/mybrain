@@ -24,4 +24,4 @@ uv run pytest
 
 ## How this repository is built
 
-The Input Documents in `input-docs/` say what to build. Each piece of work is a PR Order (a GitHub issue) that produces one pull request. Agents follow the rules in [CLAUDE.md](CLAUDE.md). To build a PR Order with Claude Code, run `/build-pr <issue number>` inside `claude`; the skill is in `.claude/skills/build-pr/`. To report a security problem, see [SECURITY.md](SECURITY.md).
+The Input Documents in `input-docs/` say what to build. Each piece of work is a PR Order (a GitHub issue) that produces one pull request. Agents follow the rules in [CLAUDE.md](CLAUDE.md). To build a PR Order with Claude Code, run `/sf:build-pr <issue number>` inside `claude`. The skill comes from the Software Factory's Claude Code plugin (`plugin/` in [software-factory](https://github.com/rtfexplore-sandbox/software-factory)), which a Codespace loads for you. To report a security problem, see [SECURITY.md](SECURITY.md).
