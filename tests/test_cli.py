@@ -34,6 +34,30 @@ def only_file(folder: Path) -> Path:
 # Command tests
 
 
+def test_cap_9_version_prints_name_and_version(capsys):
+    with pytest.raises(SystemExit) as stop:
+        main(["--version"])
+
+    out, err = capsys.readouterr()
+    assert stop.value.code == 0
+    assert out == "myb 0.1.0\n"
+    assert err == ""
+
+
+def test_cap_9_version_works_without_capture_folder(tmp_path, monkeypatch, capsys):
+    missing = tmp_path / "no-such-folder"
+    monkeypatch.setenv("MYB_CAPTURE_DIR", str(missing))
+
+    with pytest.raises(SystemExit) as stop:
+        main(["--version"])
+
+    out, err = capsys.readouterr()
+    assert stop.value.code == 0
+    assert out == "myb 0.1.0\n"
+    assert err == ""
+    assert not missing.exists()
+
+
 def test_cap_1_capture_add_writes_file_and_prints_path(capture_folder, capsys):
     exit_code = main(["capture", "add", "--text", FUNCTOR])
 
@@ -275,6 +299,16 @@ def test_cap_1_python_m_mybrain_writes_capture_file(capture_folder):
     assert result.returncode == 0, result.stderr
     assert result.stdout == f"{path}\n"
     assert path.read_text(encoding="utf-8").endswith(f"---\n\n{FUNCTOR}\n")
+
+
+def test_cap_9_installed_myb_prints_version(tmp_path):
+    myb = Path(sys.executable).parent / "myb"
+
+    result = run([str(myb), "--version"], tmp_path / "no-such-folder")
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "myb 0.1.0\n"
+    assert result.stderr == ""
 
 
 def test_cap_4_installed_myb_refuses_empty_text(capture_folder):

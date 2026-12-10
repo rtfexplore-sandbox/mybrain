@@ -6,12 +6,16 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import mybrain
 from mybrain.capture import CaptureError, add_capture
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="myb", description="MyBrain: a personal knowledge base."
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"myb {mybrain.__version__}"
     )
     nouns = parser.add_subparsers(dest="noun", metavar="command", required=True)
 
