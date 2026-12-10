@@ -21,8 +21,10 @@ MyBrain is a command-line tool, `myb`, for capturing notes into a personal knowl
 - Tests: `uv run pytest`
 - Lint: `uv run ruff check`
 - Format: `uv run ruff format`
+- Format check: `uv run ruff format --check`
+- Approved packages: `uv run --no-project python scripts/check_packages.py`
 
-All three checks must pass before you finish.
+The tests, lint, format check and approved packages check must all pass before you finish.
 
 ## Never
 
