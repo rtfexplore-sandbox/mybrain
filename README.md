@@ -19,7 +19,7 @@ This turns on the repository's pre-commit hook (a secret scan and lint before ev
 ## Run the tests
 
 ```
-uv run pytest
+scripts/test
 ```
 
 ## How this repository is built
