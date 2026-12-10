@@ -32,26 +32,28 @@ def test_closed_blockers_do_not_stop_the_build():
 
 def test_an_issue_without_the_pr_order_label_is_not_built():
     result = check_pr_order.problems(issue(labels=(READY,)), [])
-    assert result == [f"It is not a PR Order: it has no `{TYPE}` label."]
+    assert result == [
+        f"`not_pr_order`: It is not a PR Order: it has no `{TYPE}` label."
+    ]
 
 
 def test_an_issue_without_the_ready_label_is_not_built():
     # The label can be taken off again before the run reads the issue.
     result = check_pr_order.problems(issue(labels=(TYPE,)), [])
-    assert result == [f"It doesn't have the `{READY}` label."]
+    assert result == [f"`not_ready`: It doesn't have the `{READY}` label."]
 
 
 def test_a_closed_issue_is_not_built():
     result = check_pr_order.problems(issue(state="closed"), [])
-    assert result == ["It is closed."]
+    assert result == ["`issue_closed`: It is closed."]
 
 
 def test_each_open_blocker_is_named():
     blockers = [blocker(11, "closed"), blocker(15, "open"), blocker(18, "open")]
     result = check_pr_order.problems(issue(), blockers)
     assert result == [
-        "It is blocked by #15 (Issue 15), which is still open.",
-        "It is blocked by #18 (Issue 18), which is still open.",
+        "`blocked_by_issue`: It is blocked by #15 (Issue 15), which is still open.",
+        "`blocked_by_issue`: It is blocked by #18 (Issue 18), which is still open.",
     ]
 
 
