@@ -10,9 +10,9 @@ MyBrain is a personal knowledge base on the command line. The command is `myb`. 
 
 ## Scope of this version
 
-Only one command: `myb capture add --text "..."`. It saves a short piece of text as a markdown capture file.
+Only one command: `myb capture add --text "..."`. It saves a short piece of text as a markdown capture file. `myb` also shows its help and its version number.
 
-Out of scope for now: `--file`, `--url`, the clipboard, a database, and any command other than `capture add` and help.
+Out of scope for now: `--file`, `--url`, the clipboard, a database, and any command other than `capture add`, help and `--version`.
 
 ## Words used here
 
@@ -108,6 +108,15 @@ myb capture add
 ```
 
 - Leaving out `--text`, or giving an unknown command or option, prints a short usage message to standard error and exits with code 2.
+
+### CAP-9: The version number
+
+```
+myb --version
+```
+
+- Prints `myb 0.1.0` (the program's name, a space, then its version number) on one line to standard output, prints nothing to standard error, and exits with code 0.
+- Writes no file and does not need the capture folder: it works even when `MYB_CAPTURE_DIR` names a folder that does not exist.
 
 ## Security
 

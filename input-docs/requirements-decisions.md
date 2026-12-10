@@ -37,3 +37,9 @@ Decided by Rob. The hands-off build of PR Order #12 (PR 16) made these choices w
 
 - **The system's reason in CAP-6.** The message ends with the operating system's short reason, such as `Permission denied`, not Python's longer `[Errno 13] Permission denied: '...'` text. Why: plain words for the user, and the folder is already named earlier in the message. Python's full text was the alternative.
 - **Full folder path in error messages.** CAP-5 and CAP-6 name the capture folder by its full path, even when `MYB_CAPTURE_DIR` is relative or starts with `~`. Why: it matches the rule that `myb` always prints full paths. Showing the folder as typed was the alternative.
+
+## 2026-12-09: `myb --version`
+
+Decided by Rob.
+
+- **A version option.** `myb --version` prints `myb 0.1.0` to standard output and exits with code 0 (CAP-9). Why: it tells the user which merged version of `myb` is installed, which matters once it is installed from main on a Mac. `myb version`, a noun-then-verb command, was the alternative; `--version` is the usual form for command-line tools and is built into `argparse`.
