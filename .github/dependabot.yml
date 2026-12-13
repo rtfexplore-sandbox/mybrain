@@ -9,3 +9,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # One PR moves every call to the Software Factory when it releases a new
+    # version. Read the release notes, then merge it as any other PR.
+    groups:
+      software-factory:
+        patterns:
+          - "rtfexplore-sandbox/software-factory*"

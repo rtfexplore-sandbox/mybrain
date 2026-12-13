@@ -2,8 +2,9 @@
 // Python 3.13 comes with the image. The features add Node (Claude Code needs it),
 // the GitHub CLI and Claude Code. install-tools.sh adds uv and Gitleaks, then
 // scripts/setup turns on the git hooks and installs the Python packages.
-// Last, it fetches the Software Factory's Claude Code plugin (the /sf:build-pr
-// skill), which CLAUDE_CODE_PLUGIN_DIRS loads into every claude session.
+// Last, get-factory.sh fetches the Software Factory's Claude Code plugin (the
+// /sf:build-pr skill) at the version this repo pins, which
+// CLAUDE_CODE_PLUGIN_DIRS loads into every claude session.
 {
   "name": "mybrain",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
@@ -12,7 +13,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
-  "postCreateCommand": "bash .devcontainer/install-tools.sh && scripts/setup && git clone --depth 1 https://github.com/rtfexplore-sandbox/software-factory.git /home/vscode/software-factory",
+  "postCreateCommand": "bash .devcontainer/install-tools.sh && scripts/setup && bash .devcontainer/get-factory.sh",
   // Open VS Code only after scripts/setup has made .venv, so the Python
   // extension never starts without its interpreter.
   "waitFor": "postCreateCommand",
@@ -21,8 +22,8 @@
   "containerEnv": {
     "UV_LINK_MODE": "copy"
   },
-  // The factory's plugin, fetched by postCreateCommand. To pick up a newer
-  // factory, run: git -C /home/vscode/software-factory pull
+  // The factory's plugin, fetched by postCreateCommand. After merging a
+  // factory upgrade PR, run: bash .devcontainer/get-factory.sh
   "remoteEnv": {
     "CLAUDE_CODE_PLUGIN_DIRS": "/home/vscode/software-factory/plugin"
   },
